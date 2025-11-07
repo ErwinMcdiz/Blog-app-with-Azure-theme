@@ -1,0 +1,120 @@
+<style>
+  /* 🎨 Azure theme for main page */
+  body {
+    background-color: #f0f8ff; /* light azure background */
+    font-family: Arial, sans-serif;
+    color: #003366;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    text-align: center;
+    color: #007fff; /* Azure blue */
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  th, td {
+    border: 1px solid #b0d4ff;
+    padding: 12px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #007fff;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f7fbff;
+  }
+
+  tr:hover {
+    background-color: #e6f3ff;
+  }
+
+  .actions {
+    text-align: center;
+  }
+
+  a {
+    color: #007fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .new-post-btn {
+    display: inline-block;
+    background-color: #007fff;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .new-post-btn:hover {
+    background-color: #0066cc;
+  }
+</style>
+
+<div class="container">
+  <h1>📝 Scheduled Blog Posts</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Body</th>
+        <th>Published</th>
+        <th>Publish At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= post.title %></td>
+          <td><%= truncate(post.body, length: 80) %></td>
+          <td>
+            <% if post.published %>
+              ✅ Published
+            <% else %>
+              ⏳ Scheduled
+            <% end %>
+          </td>
+          <td><%= post.published_at&.strftime("%b %d, %Y %I:%M %p") || "—" %></td>
+          <td class="actions">
+            <%= link_to 'Show', post %> |
+            <%= link_to 'Edit', edit_post_path(post) %> |
+            <%= link_to 'Delete', post, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div style="text-align: center;">
+    <%= link_to '➕ New Post', new_post_path, class: "new-post-btn" %>
+  </div>
+</div>

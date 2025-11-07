@@ -1,0 +1,86 @@
+<style>
+  /* 🎨 Azure theme */
+  .form-container {
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: #f0f8ff; /* light azure background */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    color: #007fff; /* Azure blue */
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    color: #005b96;
+    font-weight: bold;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #b0d4ff;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+
+  .actions input[type="submit"] {
+    background-color: #007fff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .actions input[type="submit"]:hover {
+    background-color: #0066cc;
+  }
+</style>
+
+<div class="form-container">
+  <h2>Create a New Post</h2>
+
+  <%= form_with(model: post) do |form| %>
+    <% if post.errors.any? %>
+      <div id="error_explanation">
+        <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+
+        <ul>
+          <% post.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :title %>
+      <%= form.text_field :title %>
+    </div>
+
+    <div class="field">
+      <%= form.label :body %>
+      <%= form.text_area :body %>
+    </div>
+
+    <div class="field">
+      <%= form.label :published_at, "Publish at (leave blank to publish now)" %><br>
+      <%= form.datetime_local_field :published_at %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit %>
+    </div>
+  <% end %>
+</div>
